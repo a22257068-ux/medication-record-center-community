@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>照護文件工作台 | Medication Record Center</title>
+<style>/*__STYLE__*/</style>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="mark" aria-hidden="true">＋</div><div><strong>照護文件工作台</strong><small>Medication Record Center</small></div></div><span class="version">Community · 0.1.0</span></header>
+<main>
+<section class="intro"><div><h1>用藥紀錄到期管理</h1><p>匯入自有格式、對應必要欄位、核對日期與版本。</p></div><div class="privacy">本機處理 ｜ 不保存紀錄</div></section>
+<div class="alert" role="note"><strong>開發預覽，非醫囑系統。</strong> 僅使用虛構或經授權資料。工具只整理文件日期與疑義，不判定是否續藥、不修改原檔。</div>
+<section class="metrics" aria-label="目前分析摘要">
+<div class="metric"><span>匯入紀錄</span><strong id="total">0</strong></div>
+<div class="metric danger"><span>逾期或今日截止</span><strong id="urgent">0</strong></div>
+<div class="metric"><span>期限內待核對</span><strong id="due">0</strong></div>
+<div class="metric amber"><span>日期或版本疑義</span><strong id="issues">0</strong></div>
+</section>
+<div class="columns">
+<section class="panel importpanel" aria-labelledby="importTitle">
+<div class="heading"><div><h2 id="importTitle">匯入與欄位對應</h2><p>CSV、TSV 或無合併欄的 Word 表格</p></div><span id="filecount" class="pill">尚未匯入</span></div>
+<div class="chooser"><label class="btn primary" for="files">選擇檔案</label><input id="files" type="file" accept=".csv,.tsv,.docx" multiple><button id="demo" class="btn">載入虛構示範</button></div>
+<p id="importStatus" role="status" class="status">選取檔案後，先核對標題列與欄位對應。</p>
+<div id="mappingPanel" hidden>
+<div class="grid two"><label>來源表格<select id="dataset"></select></label><label>標題列<select id="header"></select></label></div>
+<div id="previewContainer" class="scroll preview" hidden><table id="preview" aria-label="來源表格預覽"></table></div>
+<div id="mapFields" class="mapping grid two"></div>
+<div class="actions"><button id="saveProfile" class="btn">下載欄位映射</button><label class="btn" for="profileFile">匯入欄位映射</label><input id="profileFile" type="file" accept=".json"></div>
+<p class="hint">欄位映射只記錄欄名及位置。不包含資料列；欄名也不可含個資。</p>
+<label class="check"><input type="checkbox" id="confirmMapping"> 已人工核對表頭、資料來源及全部必要欄位</label>
+<div class="actions"><button id="append" class="btn primary" disabled>匯入這張表</button><button id="appendAll" class="btn" disabled>匯入相同表頭的未匯入表格</button></div>
+</div>
+</section>
+<section class="panel reviewpanel">
+<div class="heading"><div><h2>日期與工作清單</h2><p>包含逾期、回診／複核日期、可能重複及重疊</p></div></div>
+<div class="grid two"><label>基準日<input type="date" id="asOf"></label><label>查詢截止日<input type="date" id="cutoff"></label></div>
+<label class="check"><input id="exact" type="checkbox"> 僅列指定截止日（疑義仍顯示）</label>
+<div class="line"></div>
+<label>顯示範圍<select id="filter"><option value="attention">待處理與疑義</option><option value="all">所有紀錄</option><option value="urgent">已逾期或今日截止</option><option value="issues">日期或版本疑義</option><option value="review">核對日到了</option></select></label>
+<label>搜尋紀錄<input type="search" id="search" placeholder="紀錄代碼、來源、文件參考"></label>
+<div class="actions bottom"><button id="download" class="btn primary" disabled>下載目前核對清單</button><button id="clear" class="btn dangerbtn" disabled>清除本次資料</button></div>
+<p class="hint">CSV 匯出含目前顯示的核對資訊；請妥善保管。重新整理頁面不保留資料。</p>
+</section>
+</div>
+<section class="panel queue"><div class="heading"><div><h2>核對清單</h2><p id="resultSummary" role="status">尚無匯入紀錄</p></div><span id="displayCount" class="pill">0 筆</span></div>
+<div id="empty" class="empty"><strong>還沒有資料</strong><p>可先載入虛構示範，查看欄位對應及日期核對流程。</p></div>
+<div class="scroll" id="tableContainer" hidden><table class="result"><thead><tr><th>紀錄代碼／來源</th><th>文件起訖日</th><th>核對日期</th><th>狀態</th><th>待人工核對</th></tr></thead><tbody id="results"></tbody></table></div></section>
+<footer>本工具不提供給藥建議或自動改期。所有資料與匯出文件應依所屬機構政策管理。</footer>
+</main>
+<script>/*__CORE__*/</script>
+<script>/*__UI__*/</script>
+</body>
+</html>

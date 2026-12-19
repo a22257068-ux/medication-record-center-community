@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>照護文件工作台 | Medication Record Center</title>
+<style>:root{color-scheme:light;--bg:#edf2f3;--card:#fff;--ink:#18313c;--soft:#5d727d;--line:#dbe5e7;--accent:#166b68;--deep:#105451;--red:#a83d39;--amber:#9a6618;font-family:Inter,"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-size:15px}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg)}[hidden]{display:none!important}.top{height:72px;background:#fff;border-bottom:1px solid var(--line);padding:0 max(20px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.brand strong{display:block;font-size:18px;line-height:1.2}.brand small{display:block;color:var(--soft);font-size:11px;letter-spacing:.03em;margin-top:4px}.mark{width:40px;height:40px;border-radius:12px;background:var(--accent);color:white;display:grid;place-items:center;font-size:28px;font-weight:650}.version,.privacy,.pill{font-size:12px;border-radius:20px;padding:7px 11px;background:#e8f1ee;color:#28665e;white-space:nowrap}.version{background:#f2f5f5;color:var(--soft)} main{width:min(1180px,calc(100% - 36px));margin:28px auto 24px}.intro{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}h1{font-size:clamp(24px,3vw,32px);margin:0;letter-spacing:-.03em}h2{font-size:17px;margin:0}p{margin:.35rem 0;color:var(--soft);line-height:1.5}.intro p{font-size:14px}.alert{border-left:4px solid #c4923b;background:#fff7e8;color:#765322;padding:12px 16px;border-radius:8px;font-size:13px;line-height:1.45}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}.metric span{color:var(--soft);font-size:13px}.metric strong{display:block;font-size:30px;font-variant-numeric:tabular-nums;margin-top:5px;line-height:1.1;color:var(--deep)}.metric.danger strong{color:var(--red)}.metric.amber strong{color:var(--amber)}.columns{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:14px;align-items:start}.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}.heading p,.hint{font-size:12px}.chooser,.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border:1px solid #ccd9d9;border-radius:9px;padding:9px 13px;background:#fff;color:var(--ink);text-decoration:none;font:inherit;font-size:13px;font-weight:650;min-height:40px;transition:background .12s}.btn:hover{background:#ecf4f3}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.primary:hover{background:var(--deep)}.btn:disabled{opacity:.42;cursor:not-allowed}.btn.dangerbtn{color:#a83d39;border-color:#e6c9c5}.chooser input[type=file],.actions input[type=file]{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0}.chooser:focus-within label,.actions:focus-within label{outline:2px solid #4c9290;outline-offset:2px}.grid{display:grid;gap:10px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}label:not(.btn):not(.check){display:grid;font-size:13px;font-weight:600;gap:5px;margin:10px 0 0}select,input:not([type=checkbox]):not([type=file]){width:100%;border:1px solid #cbdadb;border-radius:8px;background:white;color:var(--ink);font:inherit;font-size:14px;padding:9px 8px;min-width:0}input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px;flex:none}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #4c9290;outline-offset:2px}.check{display:flex;align-items:center;gap:8px;font-size:13px;margin:13px 0;line-height:1.5}.status{margin:12px 0;font-size:12px;color:var(--soft);overflow-wrap:anywhere;white-space:pre-line}.status.error{color:var(--red)}.status.success{color:var(--deep)}.line{height:1px;background:var(--line);margin:14px 0}.mapping{margin-bottom:14px}.hint{color:var(--soft);margin:10px 0 0}.bottom{margin-top:14px}.queue{margin-top:14px}.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:9px}.preview{max-height:220px;margin-top:12px}.preview table{min-width:420px;font-size:12px}.preview caption{padding:6px;text-align:left;background:#f0f6f5}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{font-size:12px;color:var(--soft);background:#f6f9f9;font-weight:650;white-space:nowrap}tbody tr:last-child td{border-bottom:0}.result{min-width:720px;font-size:13px}.sub{display:block;color:var(--soft);font-size:12px;margin-top:4px}.badge{display:inline-block;font-size:12px;border-radius:6px;padding:4px 7px;background:#e7f0eb;color:#23675f;white-space:nowrap}.badge.bad{background:#fbe8e5;color:#a83d39}.badge.warn{background:#fff2d9;color:#8d5f14}.empty{text-align:center;background:#f6f9f9;border:1px dashed #dbe5e7;border-radius:10px;padding:30px 16px}.empty p{font-size:13px}footer{font-size:12px;color:var(--soft);text-align:center;padding:18px 6px 0}@media(max-width:760px){.top{height:65px;padding:0 14px}.brand strong{font-size:16px}.version{font-size:10px;padding:6px 7px}main{width:calc(100% - 24px);margin:17px auto}.intro{align-items:flex-start;flex-direction:column;gap:8px}.privacy{padding:5px 8px}.metrics{grid-template-columns:repeat(2,1fr);gap:9px;margin:12px 0}.metric{padding:12px}.metric strong{font-size:25px}.columns{grid-template-columns:1fr;gap:12px}.panel{padding:14px}.queue{margin-top:12px}} @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="mark" aria-hidden="true">＋</div><div><strong>照護文件工作台</strong><small>Medication Record Center</small></div></div><span class="version">Community · 0.1.0</span></header>
+<main>
+<section class="intro"><div><h1>用藥紀錄到期管理</h1><p>匯入自有格式、對應必要欄位、核對日期與版本。</p></div><div class="privacy">本機處理 ｜ 不保存紀錄</div></section>
+<div class="alert" role="note"><strong>開發預覽，非醫囑系統。</strong> 僅使用虛構或經授權資料。工具只整理文件日期與疑義，不判定是否續藥、不修改原檔。</div>
+<section class="metrics" aria-label="目前分析摘要">
+<div class="metric"><span>匯入紀錄</span><strong id="total">0</strong></div>
+<div class="metric danger"><span>逾期或今日截止</span><strong id="urgent">0</strong></div>
+<div class="metric"><span>期限內待核對</span><strong id="due">0</strong></div>
+<div class="metric amber"><span>日期或版本疑義</span><strong id="issues">0</strong></div>
+</section>
+<div class="columns">
+<section class="panel importpanel" aria-labelledby="importTitle">
+<div class="heading"><div><h2 id="importTitle">匯入與欄位對應</h2><p>CSV、TSV 或無合併欄的 Word 表格</p></div><span id="filecount" class="pill">尚未匯入</span></div>
+<div class="chooser"><label class="btn primary" for="files">選擇檔案</label><input id="files" type="file" accept=".csv,.tsv,.docx" multiple><button id="demo" class="btn">載入虛構示範</button></div>
+<p id="importStatus" role="status" class="status">選取檔案後，先核對標題列與欄位對應。</p>
+<div id="mappingPanel" hidden>
+<div class="grid two"><label>來源表格<select id="dataset"></select></label><label>標題列<select id="header"></select></label></div>
+<div id="previewContainer" class="scroll preview" hidden><table id="preview" aria-label="來源表格預覽"></table></div>
+<div id="mapFields" class="mapping grid two"></div>
+<div class="actions"><button id="saveProfile" class="btn">下載欄位映射</button><label class="btn" for="profileFile">匯入欄位映射</label><input id="profileFile" type="file" accept=".json"></div>
+<p class="hint">欄位映射只記錄欄名及位置。不包含資料列；欄名也不可含個資。</p>
+<label class="check"><input type="checkbox" id="confirmMapping"> 已人工核對表頭、資料來源及全部必要欄位</label>
+<div class="actions"><button id="append" class="btn primary" disabled>匯入這張表</button><button id="appendAll" class="btn" disabled>匯入相同表頭的未匯入表格</button></div>
+</div>
+</section>
+<section class="panel reviewpanel">
+<div class="heading"><div><h2>日期與工作清單</h2><p>包含逾期、回診／複核日期、可能重複及重疊</p></div></div>
+<div class="grid two"><label>基準日<input type="date" id="asOf"></label><label>查詢截止日<input type="date" id="cutoff"></label></div>
+<label class="check"><input id="exact" type="checkbox"> 僅列指定截止日（疑義仍顯示）</label>
+<div class="line"></div>
+<label>顯示範圍<select id="filter"><option value="attention">待處理與疑義</option><option value="all">所有紀錄</option><option value="urgent">已逾期或今日截止</option><option value="issues">日期或版本疑義</option><option value="review">核對日到了</option></select></label>
+<label>搜尋紀錄<input type="search" id="search" placeholder="紀錄代碼、來源、文件參考"></label>
+<div class="actions bottom"><button id="download" class="btn primary" disabled>下載目前核對清單</button><button id="clear" class="btn dangerbtn" disabled>清除本次資料</button></div>
+<p class="hint">CSV 匯出含目前顯示的核對資訊；請妥善保管。重新整理頁面不保留資料。</p>
+</section>
+</div>
+<section class="panel queue"><div class="heading"><div><h2>核對清單</h2><p id="resultSummary" role="status">尚無匯入紀錄</p></div><span id="displayCount" class="pill">0 筆</span></div>
+<div id="empty" class="empty"><strong>還沒有資料</strong><p>可先載入虛構示範，查看欄位對應及日期核對流程。</p></div>
+<div class="scroll" id="tableContainer" hidden><table class="result"><thead><tr><th>紀錄代碼／來源</th><th>文件起訖日</th><th>核對日期</th><th>狀態</th><th>待人工核對</th></tr></thead><tbody id="results"></tbody></table></div></section>
+<footer>本工具不提供給藥建議或自動改期。所有資料與匯出文件應依所屬機構政策管理。</footer>
+</main>
+<script>/* Medication Record Center Community Edition — independently authored workflow logic. */
+(function(root, factory) {
+  const api = factory();
+  if(typeof module === 'object' && module.exports) module.exports = api;
+  else root.MRC = Object.freeze(api);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function() {
+  'use strict';
+  const MAX_FILE=8*1024*1024, MAX_XML=5*1024*1024, MAX_ROWS=2500, MAX_COLS=80, MAX_CELL=2000;
+  const FIELDS=['id','source','start','end','review','reference'];
+  const REQUIRED=['id','source','start','end'];
+  const text=v=>String(v??'').normalize('NFKC').trim();
+  const key=v=>text(v).toLowerCase();
+  const fail=m=>{throw Error(m)};
+  const cleanCell=v=>{const t=String(v??''); if(t.length>MAX_CELL)fail('儲存格過長');return t;};
+  function validISO(v) {
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;
+    const [y,m,d]=v.split('-').map(Number);
+    if(y<1900||y>2199||m<1||m>12||d<1||d>31)return false;
+    const dt=new Date(Date.UTC(y,m-1,d));
+    return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d;
+  }
+  function parseDate(value){
+    const v=text(value);if(!v)return '';
+    let m=v.match(/^(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})日?$/);
+    let y,mo,d;
+    if(m){[,y,mo,d]=m.map(Number);}
+    else if((m=v.match(/^民國\s*(\d{1,3})[-/.年](\d{1,2})[-/.月](\d{1,2})日?$/))){y=Number(m[1])+1911;mo=Number(m[2]);d=Number(m[3]);}
+    else return null;
+    const s=String(y).padStart(4,'0')+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    return validISO(s)?s:null;
+  }
+  function addDays(date,n){
+    if(!validISO(date)||!Number.isInteger(n)||Math.abs(n)>3660)fail('日期或天數無效');
+    const v=new Date(Date.parse(date+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
+    if(!validISO(v))fail('超出支援日期範圍');return v;
+  }
+  function parseDelimited(input,delimiter=','){
+    if(![',','\t'].includes(delimiter))fail('不支援分隔符號');
+    const s=String(input).replace(/^\uFEFF/,'');
+    if(s.length>MAX_FILE)fail('檔案過大');
+    const table=[];let row=[],field='',state='start';
+    function cell(){row.push(cleanCell(field));field='';state='start';if(row.length>MAX_COLS)fail('欄位數過多');}
+    function newline(){cell();if(row.some(v=>v!==''))table.push(row);row=[];if(table.length>MAX_ROWS)fail('資料列過多');}
+    for(let i=0;i<s.length;i++){
+      const c=s[i];
+      if(state==='quoted'){if(c==='"'){if(s[i+1]==='"'){field+='"';i++;}else state='closed';}else field+=c;}
+      else if(c===delimiter){cell();}
+      else if(c==='\r'||c==='\n'){if(c==='\r'&&s[i+1]==='\n')i++;newline();}
+      else if(state==='closed'){fail('引號結束後有非分隔字元');}
+      else if(c==='"'){if(state!=='start')fail('欄位內引號格式不正確');state='quoted';}
+      else{field+=c;state='bare';}
+      if(field.length>MAX_CELL)fail('儲存格過長');
+    }
+    if(state==='quoted')fail('引號未閉合');
+    if(row.length||field||state==='closed')newline();
+    if(!table.length)fail('沒有可讀資料');
+    return table;
+  }
+  function prepareTable(rows,headerIndex){
+    if(!Array.isArray(rows)||!Number.isInteger(headerIndex)||headerIndex<0||headerIndex>=rows.length-1||rows.length>MAX_ROWS)fail('請選擇有效標題列及至少一列資料');
+    const head=rows[headerIndex];
+    if(!Array.isArray(head)||!head.length||head.length>MAX_COLS)fail('標題列無效');
+    const headers=head.map((x,i)=>text(cleanCell(x))||'(空白欄 '+(i+1)+')');
+    const data=rows.slice(headerIndex+1).filter(r=>Array.isArray(r)&&r.some(c=>text(c)));
+    if(!data.length)fail('標題列之後沒有資料');
+    if(data.some(r=>r.length!==headers.length))fail('資料列與標題列欄數不同；請整理來源表格');
+    return {headers,data};
+  }
+  const aliases={
+    id:['record id','record code','resident id','紀錄代碼','紀錄識別碼','識別碼','住民代碼','編號'],
+    source:['source','group','category','來源','類別','分組','科別'],
+    start:['start','start date','period start','起始日','開始日期','開始日'],
+    end:['end','end date','period end','截止日','結束日期','到期日','停止日'],
+    review:['review','review date','follow-up','核對日期','回診日','複核日期'],
+    reference:['reference','document reference','文件代碼','文件識別碼','文件參考']
+  };
+  function suggestMapping(headers){
+    const mapping={};for(const f of FIELDS){
+      const candidates=headers.map((h,i)=>aliases[f].includes(key(h))?i:-1).filter(i=>i>=0);
+      mapping[f]=candidates.length===1?candidates[0]:-1;
+    }return mapping;
+  }
+  function validateMapping(mapping,headers){
+    const used=new Set();
+    for(const f of FIELDS){
+      const i=mapping[f]??-1;
+      if(i===-1){if(REQUIRED.includes(f))fail('必要欄位尚未指定：'+f);continue;}
+      if(!Number.isInteger(i)||i<0||i>=headers.length||used.has(i))fail('欄位對應無效或重複');
+      used.add(i);
+    }
+  }
+  function createProfile(headers,mapping){
+    validateMapping(mapping,headers);
+    return {version:1,fields:Object.fromEntries(FIELDS.map(f=>[f,mapping[f]>=0?{header:headers[mapping[f]],index:mapping[f]}:null]))};
+  }
+  function applyProfile(profile,headers){
+    if(!profile||profile.version!==1||typeof profile.fields!=='object'||Array.isArray(profile.fields)||!profile.fields)fail('不支援的映射設定');
+    const mapping={};
+    for(const f of FIELDS){
+      const v=profile.fields[f];
+      if(v==null){mapping[f]=-1;continue;}
+      if(typeof v.header!=='string'||!Number.isInteger(v.index))fail('映射設定無效');
+      const opts=headers.map((h,i)=>h===v.header?i:-1).filter(i=>i>=0);
+      if(opts.length===1)mapping[f]=opts[0];
+      else if(opts.length>1&&opts.includes(v.index))mapping[f]=v.index;
+      else mapping[f]=-1;
+    }
+    validateMapping(mapping,headers);return mapping;
+  }
+  function mapRows(table,mapping,fileLabel){
+    validateMapping(mapping,table.headers);
+    return table.data.map((row,i)=>{
+      const take=f=>mapping[f]>=0?text(cleanCell(row[mapping[f]])):'';
+      const id=take('id'),source=take('source'),reference=take('reference');
+      const original={start:take('start'),end:take('end'),review:take('review')};
+      const start=parseDate(original.start),end=parseDate(original.end),review=parseDate(original.review);
+      const issues=[];
+      if(!id||id.length>120)issues.push('紀錄代碼缺漏或過長');
+      if(!source||source.length>120)issues.push('來源缺漏或過長');
+      if(!start)issues.push('起始日期待核對');
+      if(!end)issues.push('截止日期待核對');
+      if(start&&end&&start>end)issues.push('起始日晚於截止日');
+      if(review===null)issues.push('核對日期無法判讀');
+      if(reference.length>120)issues.push('文件參考過長');
+      return {id,source,start:start||'',end:end||'',review:review||'',reference:reference.slice(0,120),original,origin:String(fileLabel).slice(0,120),row:i+1,issues};
+    });
+  }
+  function analyze(records,asOf,cutoff,exact=false){
+    if(!validISO(asOf)||!validISO(cutoff)||cutoff<asOf)fail('截止日期須為有效日期且不早於基準日');
+    if(records.length>MAX_ROWS*2)fail('累計資料列過多');
+    const flagged=records.map((r,i)=>({...r,idx:i,flags:[...r.issues],duplicate:false,conflict:false}));
+    const groups=new Map();
+    for(const r of flagged){
+      if(r.issues.length)continue;
+      const k=JSON.stringify([key(r.id),key(r.source)]);
+      if(!groups.has(k))groups.set(k,[]);
+      groups.get(k).push(r);
+    }
+    for(const group of groups.values()){
+      group.sort((a,b)=>a.start.localeCompare(b.start)||a.end.localeCompare(b.end)||a.idx-b.idx);
+      for(let i=0;i<group.length;i++){
+        const a=group[i];
+        for(let j=i+1;j<group.length&&group[j].start<=a.end;j++){
+          const b=group[j];
+          if(a.start===b.start&&a.end===b.end&&a.review===b.review&&key(a.reference)===key(b.reference)){
+            a.duplicate=b.duplicate=true;
+          }else{
+            a.conflict=b.conflict=true;
+          }
+        }
+      }
+    }
+    return flagged.map(r=>{
+      if(r.duplicate)r.flags.push('相同映射資料；未比較原始醫囑，可能重複');
+      if(r.conflict)r.flags.push('同紀錄與來源的日期重疊，需人工核對');
+      const bad=r.issues.length>0;
+      const dueDate=!bad&&((exact&&r.end===cutoff)||(!exact&&r.end<=cutoff));
+      const reviewDue=!!(!bad&&r.review&&((exact&&r.review===cutoff)||(!exact&&r.review<=cutoff)));
+      const status=bad?'待核對':r.conflict?'日期衝突':r.duplicate?'可能重複':r.end<asOf?'已過期限':r.end===asOf?'今日截止':r.end<=cutoff?'指定期限內':'後續';
+      return {...r,status,due:dueDate,reviewDue,attention:bad||r.conflict||r.duplicate||dueDate||reviewDue};
+    });
+  }
+  // Spreadsheet formula injection guard; do not alter displayed source records.
+  function csvCell(v){let s=String(v??'');if(/^[\s\uFEFF]*[=+\-@\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+  function exportQueue(records){
+    return '\uFEFF'+[['紀錄代碼','來源','起始日','截止日','核對日','文件參考','狀態','問題'],...records.map(r=>[r.id,r.source,r.start,r.end,r.review,r.reference,r.status,r.flags.join('；')])].map(row=>row.map(csvCell).join(',')).join('\r\n');
+  }
+  // ZIP reader permits only a bounded, single-disk, unencrypted DOCX member.
+  const utf8=new TextDecoder('utf-8',{fatal:true});
+  function crc32(bytes){let crc=0xffffffff;for(const b of bytes){crc^=b;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}return (crc^0xffffffff)>>>0;}
+  async function readDocxXML(buffer){
+    const a=buffer instanceof Uint8Array?buffer:new Uint8Array(buffer);
+    if(a.length>MAX_FILE||a.length<22)fail('Word 檔大小不支援');
+    const d=new DataView(a.buffer,a.byteOffset,a.byteLength);
+    const u16=i=>d.getUint16(i,true),u32=i=>d.getUint32(i,true);
+    let e=-1;for(let i=a.length-22;i>=Math.max(0,a.length-65557);i--)if(u32(i)===0x06054b50&&i+22+u16(i+20)===a.length){e=i;break;}
+    if(e<0)fail('找不到 ZIP 目錄');
+    const count=u16(e+10),size=u32(e+12),off=u32(e+16);
+    if(u16(e+4)||u16(e+6)||u16(e+8)!==count||!count||count>250||off+size!==e)fail('不支援的 ZIP 結構');
+    let p=off,target=null;const names=new Set();
+    for(let i=0;i<count;i++){
+      if(p+46>e||u32(p)!==0x02014b50)fail('ZIP 目錄損毀');
+      const flags=u16(p+8),method=u16(p+10),crc=u32(p+16),comp=u32(p+20),raw=u32(p+24),n=u16(p+28),extra=u16(p+30),comment=u16(p+32),local=u32(p+42);
+      if(p+46+n+extra+comment>e||flags&1||u16(p+34)!==0)fail('ZIP 加密或目錄無效');
+      const name=utf8.decode(a.subarray(p+46,p+46+n));
+      if(names.has(name)||/[\\\x00]/.test(name)||name.split('/').includes('..')||name.startsWith('/'))fail('ZIP 項目不安全');
+      names.add(name);
+      if(/(?:vbaProject\.bin|activeX\/|embeddings\/)/i.test(name))fail('不支援巨集或嵌入物件');
+      if(name==='word/document.xml')target={flags,method,crc,comp,raw,local,name};
+      p+=46+n+extra+comment;
+    }
+    if(p!==e||!target||!names.has('[Content_Types].xml'))fail('不是標準 Word 文件');
+    const t=target,i=t.local;
+    if(t.raw>MAX_XML||t.comp>MAX_FILE||t.comp===0||t.raw===0||![0,8].includes(t.method)||i+30>off||u32(i)!==0x04034b50||u16(i+6)!==t.flags||u16(i+8)!==t.method)fail('Word 內容不支援');
+    const nn=u16(i+26),ne=u16(i+28),start=i+30+nn+ne;
+    if(start+t.comp>off||utf8.decode(a.subarray(i+30,i+30+nn))!==t.name)fail('ZIP 項目索引不一致');
+    const comp=a.subarray(start,start+t.comp);
+    let raw;
+    if(t.method===0)raw=comp;
+    else{
+      if(typeof DecompressionStream==='undefined')fail('此瀏覽器不支援 Word 解壓縮');
+      const reader=new Blob([comp]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+      let total=0;const pieces=[];
+      try{while(true){const part=await reader.read();if(part.done)break;total+=part.value.length;if(total>MAX_XML||total>t.raw){await reader.cancel();fail('Word XML 解壓後過大');}pieces.push(part.value);}}finally{reader.releaseLock();}
+      raw=new Uint8Array(total);let pos=0;for(const part of pieces){raw.set(part,pos);pos+=part.length;}
+    }
+    if(raw.length!==t.raw||crc32(raw)!==t.crc)fail('Word XML 校驗失敗');
+    const xml=utf8.decode(raw);if(/<!DOCTYPE|<!ENTITY/i.test(xml))fail('不支援外部實體');
+    return xml;
+  }
+  function extractWordTables(xml,parser){
+    const P=parser||(typeof DOMParser!=='undefined'?new DOMParser():null);if(!P)fail('目前環境缺少 XML 解析器');
+    const doc=P.parseFromString(xml,'application/xml');
+    const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+    if(doc.getElementsByTagName('parsererror').length||doc.documentElement?.namespaceURI!==W||doc.documentElement?.localName!=='document')fail('Word XML 無法解析');
+    const direct=(e,n)=>Array.from(e.children||[]).filter(x=>x.namespaceURI===W&&x.localName===n);
+    const body=direct(doc.documentElement,'body')[0];if(!body)fail('Word 無主內容');
+    const directTables=direct(body,'tbl');
+    if(!directTables.length||directTables.length!==body.getElementsByTagNameNS(W,'tbl').length||['ins','del','moveFrom','moveTo','object','drawing','altChunk','sdt'].some(n=>body.getElementsByTagNameNS(W,n).length))fail('Word 含內嵌表格、修訂、物件或不支援的內容，不匯入');
+    const tables=[];
+    for(const tbl of directTables){
+      const rows=[];let invalid=false;
+      for(const tr of direct(tbl,'tr')){
+        const row=[];
+        for(const tc of direct(tr,'tc')){
+          if(tc.getElementsByTagNameNS(W,'tbl').length||tc.getElementsByTagNameNS(W,'vMerge').length||tc.getElementsByTagNameNS(W,'hMerge').length||tc.getElementsByTagNameNS(W,'gridSpan').length||
+          ['ins','del','object','drawing','altChunk','sdt'].some(n=>tc.getElementsByTagNameNS(W,n).length)){invalid=true;break;}
+          const val=direct(tc,'p').map(p=>Array.from(p.getElementsByTagNameNS(W,'t')).map(t=>t.textContent).join('')).join('\n');
+          row.push(cleanCell(val));if(row.length>MAX_COLS)fail('Word 欄位過多');
+        }
+        if(invalid)break;
+        if(row.length)rows.push(row);if(rows.length>MAX_ROWS)fail('Word 資料列過多');
+      }
+      if(invalid||rows.length<2)fail('Word 存在不支援的表格；不做部分匯入，避免漏列');
+      tables.push(rows);
+      if(tables.length>40)fail('Word 表格過多');
+    }
+    if(!tables.length)fail('沒有可讀取的矩形表格；合併欄位、內嵌表格及追蹤修訂不支援');
+    return tables;
+  }
+  return {MAX_FILE,MAX_ROWS,FIELDS,REQUIRED,validISO,parseDate,addDays,parseDelimited,prepareTable,suggestMapping,validateMapping,createProfile,applyProfile,mapRows,analyze,exportQueue,readDocxXML,extractWordTables,crc32};
+});
+</script>
+<script>(function(){
+'use strict';
+const C=MRC,$=id=>document.getElementById(id);
+const fieldLabels={id:'紀錄代碼（必填）',source:'來源／分組（必填）',start:'起始日（必填）',end:'截止日（必填）',review:'核對／回診日期（選填）',reference:'文件參考（選填）'};
+const demoRows=[
+['紀錄代碼','來源','開始日期','截止日','核對日期','文件代碼'],
+['DEMO-001','示範組 A','2026-12-01','2026-12-18','','DOC-A'],
+['DEMO-002','示範組 A','2026-12-06','2026-12-22','2026-12-21','DOC-B'],
+['DEMO-003','示範組 B','2026-12-20','2027-01-16','','DOC-C'],
+['DEMO-004','示範組 B','2026-12-10','2026-12-28','','DOC-D'],
+['DEMO-004','示範組 B','2026-12-20','2027-01-10','','DOC-E'],
+['DEMO-005','示範組 C','2026-12-01','1/5','','DOC-F'],
+['DEMO-006','示範組 C','2026-12-01','2026-12-21','','DOC-G'],
+['DEMO-006','示範組 C','2026-12-01','2026-12-21','','DOC-G']
+];
+let datasets=[],records=[],shown=[],uid=0,reading=false;
+const now=new Date();const yyyy=now.getFullYear(),mm=String(now.getMonth()+1).padStart(2,'0'),dd=String(now.getDate()).padStart(2,'0');
+$('asOf').value=yyyy+'-'+mm+'-'+dd;$('cutoff').value=C.addDays($('asOf').value,5);
+function element(tag,content,klass){const e=document.createElement(tag);if(content!==undefined)e.textContent=content;if(klass)e.className=klass;return e;}
+function setStatus(msg,type=''){$('importStatus').textContent=msg;$('importStatus').className='status '+type;}
+function opt(v,txt){const o=element('option',txt);o.value=String(v);return o;}
+function current(){return datasets.find(d=>String(d.uid)===$('dataset').value);}
+function table(){const d=current();if(!d)throw Error('未選擇表格');return C.prepareTable(d.rows,Number($('header').value));}
+function getMapping(){const m={};for(const f of C.FIELDS)m[f]=Number($('map-'+f).value);return m;}
+function ready(){
+  let valid=false;try{C.validateMapping(getMapping(),table().headers);valid=!!current()&&!current().imported;}catch{}
+  $('append').disabled=!valid||!$('confirmMapping').checked;
+  $('appendAll').disabled=$('append').disabled;
+}
+function preview(){
+  const d=current(); $('preview').replaceChildren();$('mapFields').replaceChildren();$('confirmMapping').checked=false;
+  $('previewContainer').hidden=true;
+  if(!d){ready();return;}
+  try{
+    const t=table(),head=element('thead'),tr=element('tr');for(const h of t.headers)tr.append(element('th',h));head.append(tr);
+    const body=element('tbody');for(const row of t.data.slice(0,3)){const r=element('tr');for(const cell of row)r.append(element('td',cell));body.append(r);}
+    $('preview').append(head,body);$('previewContainer').hidden=false;
+    const mapping=C.suggestMapping(t.headers);
+    for(const f of C.FIELDS){
+      const label=element('label',fieldLabels[f]);const sel=element('select');sel.id='map-'+f;sel.append(opt(-1,'未指定'));
+      t.headers.forEach((h,i)=>sel.append(opt(i,(i+1)+'. '+h)));sel.value=String(mapping[f]);sel.addEventListener('change',()=>{$('confirmMapping').checked=false;ready();});label.append(sel);$('mapFields').append(label);
+    }
+    setStatus(d.imported?'這張表已匯入；可切換其他表格。':t.data.length+' 筆資料列；請核對欄位名稱與前三筆預覽。');
+  }catch(e){setStatus(e.message,'error');}
+  ready();
+}
+function selectDataset(){
+  const d=current();$('header').replaceChildren();
+  if(!d)return;
+  for(let i=0;i<Math.min(d.rows.length-1,25);i++)$('header').append(opt(i,'第 '+(i+1)+' 列'));
+  $('header').value='0';preview();
+}
+function refreshDatasets(selected){
+  $('mappingPanel').hidden=!datasets.length;$('dataset').replaceChildren();
+  for(const d of datasets)$('dataset').append(opt(d.uid,(d.imported?'✓ ':'')+d.name));
+  if(selected!=null)$('dataset').value=String(selected);
+  $('filecount').textContent=datasets.length?datasets.filter(d=>d.imported).length+'/'+datasets.length+' 張已匯入':'尚未匯入';
+  if(datasets.length)selectDataset();
+}
+function createDataset(name,rows){return {uid:++uid,name,rows,imported:false};}
+async function importFiles(files){
+  if(reading)return;
+  if(files.length>30){setStatus('單次最多選 30 個檔案','error');return;}
+  reading=true;$('files').disabled=true;$('clear').disabled=true;$('demo').disabled=true;setStatus('正在讀取檔案…');
+  const adds=[],errors=[];
+  for(const f of files){
+    try{
+      if(f.size>C.MAX_FILE)throw Error('超過 8 MB');
+      let tables;
+      if(/\.docx$/i.test(f.name))tables=C.extractWordTables(await C.readDocxXML(await f.arrayBuffer()));
+      else if(/\.(csv|tsv)$/i.test(f.name)){
+        const raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+        tables=[C.parseDelimited(raw,/\.tsv$/i.test(f.name)?'\t':',')];
+      }else throw Error('不支援的檔案類型');
+      if(datasets.length+adds.length+tables.length>60)throw Error('同次工作最多 60 張表格');
+      tables.forEach((rows,i)=>adds.push(createDataset(f.name+(tables.length>1?' · 表格 '+(i+1):''),rows)));
+    }catch(e){errors.push(f.name+': '+(e.message||'讀取失敗'));}
+  }
+  datasets.push(...adds);refreshDatasets(adds[0]?.uid);setStatus('讀取 '+adds.length+' 張表格'+(errors.length?'；'+errors.length+' 個檔案未匯入：\n'+errors.join('\n'):'，請依序核對欄位。'),errors.length?'error':'success');
+  reading=false;$('files').disabled=false;$('demo').disabled=false;$('files').value='';render();
+}
+$('files').addEventListener('change',e=>importFiles(Array.from(e.target.files)));
+$('demo').addEventListener('click',()=>{
+  if(datasets.length>=60){setStatus('表格數已達上限','error');return;}
+  const d=createDataset('虛構示範資料',demoRows);datasets.push(d);
+  if(!records.length){$('asOf').value='2026-12-19';$('cutoff').value='2026-12-22';}
+  refreshDatasets(d.uid);setStatus('已載入 8 筆虛構資料，核對欄位後按匯入。','success');render();
+});
+$('dataset').addEventListener('change',selectDataset);$('header').addEventListener('change',preview);$('confirmMapping').addEventListener('change',ready);
+function append(batch){
+  try{
+    if(!$('confirmMapping').checked)throw Error('請先核對欄位');
+    const d=current(),idx=Number($('header').value),t=table(),m=getMapping();
+    C.validateMapping(m,t.headers);
+    if(!d||d.imported)throw Error('表格已匯入');
+    const selection=[{d,t}];
+    if(batch)for(const other of datasets){
+      if(other===d||other.imported)continue;
+      try{const ot=C.prepareTable(other.rows,idx);if(JSON.stringify(ot.headers)===JSON.stringify(t.headers))selection.push({d:other,t:ot});}catch{}
+    }
+    if(batch&&selection.length>1&&!confirm('將使用相同標題列與欄位對應匯入 '+selection.length+' 張表格。已核對所有相符表格的語意？'))return;
+    const mapped=selection.flatMap(a=>C.mapRows(a.t,m,a.d.name));
+    if(records.length+mapped.length>C.MAX_ROWS*2)throw Error('累計資料上限 5000 筆');
+    records.push(...mapped);selection.forEach(a=>a.d.imported=true);refreshDatasets(d.uid);setStatus('已加入 '+mapped.length+' 筆；共 '+records.length+' 筆。','success');render();
+  }catch(e){setStatus(e.message,'error');}
+}
+$('append').onclick=()=>append(false);$('appendAll').onclick=()=>append(true);
+function download(name,contents,mime){
+  const blob=new Blob([contents],{type:mime});const url=URL.createObjectURL(blob);const a=element('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('saveProfile').onclick=()=>{
+  try{if(!confirm('欄位映射會保留來源表頭文字。確認表頭不含任何識別資料？'))return;download('column-mapping.json',JSON.stringify(C.createProfile(table().headers,getMapping()),null,2),'application/json');}catch(e){setStatus(e.message,'error');}
+};
+$('profileFile').onchange=async e=>{
+  const f=e.target.files[0];try{if(!f)return;if(f.size>50000)throw Error('映射檔過大');
+    const m=C.applyProfile(JSON.parse(await f.text()),table().headers);
+    for(const k of C.FIELDS)$('map-'+k).value=String(m[k]);
+    $('confirmMapping').checked=false;ready();setStatus('映射已載入，仍須核對來源欄位。','success');
+  }catch(x){setStatus(x.message,'error');}finally{e.target.value='';}
+};
+function render(){
+  $('total').textContent=records.length;$('clear').disabled=reading||(!records.length&&!datasets.length);
+  let analyzed;
+  try{analyzed=C.analyze(records,$('asOf').value,$('cutoff').value,$('exact').checked);}
+  catch(e){shown=[];$('resultSummary').textContent=e.message;$('displayCount').textContent='0 筆';$('tableContainer').hidden=true;$('empty').hidden=true;$('download').disabled=true;for(const id of ['urgent','due','issues'])$(id).textContent='—';return;}
+  const uniqueIssue=r=>r.flags.length>0,urgent=r=>r.status!=='待核對'&&r.end&&r.end<=$('asOf').value;
+  $('urgent').textContent=analyzed.filter(urgent).length;$('due').textContent=analyzed.filter(r=>r.due||r.reviewDue).length;$('issues').textContent=analyzed.filter(uniqueIssue).length;
+  const f=$('filter').value,q=$('search').value.trim().toLowerCase();
+  shown=analyzed.filter(r=>(!q||[r.id,r.source,r.reference].some(s=>s.toLowerCase().includes(q)))&&
+    (f==='all'||f==='attention'&&r.attention||f==='urgent'&&urgent(r)||f==='issues'&&uniqueIssue(r)||f==='review'&&r.reviewDue));
+  shown.sort((a,b)=>(Number(b.flags.length>0)-Number(a.flags.length>0))||(a.end||'9999').localeCompare(b.end||'9999')||a.id.localeCompare(b.id));
+  $('results').replaceChildren();
+  for(const r of shown.slice(0,500)){
+    const tr=element('tr'),identity=element('td',r.id||'未識別'),period=element('td',r.start&&r.end?r.start+' ～ '+r.end:'日期待核對');
+    identity.append(element('span',[r.source,r.reference].filter(Boolean).join(' · '),'sub'));
+    if(!r.start||!r.end)period.append(element('span',(r.original.start||'—')+' ～ '+(r.original.end||'—'),'sub'));
+    const state=element('td'),badge=element('span',r.status,'badge '+(r.status==='已過期限'||r.status==='今日截止'?'bad':r.flags.length?'warn':''));
+    state.append(badge);if(r.reviewDue)state.append(element('span','核對日已到','sub'));
+    tr.append(identity,period,element('td',r.review||'—'),state,element('td',r.flags.length?r.flags.join('；'):'—'));$('results').append(tr);
+  }
+  $('empty').hidden=shown.length>0;$('tableContainer').hidden=!shown.length;
+  $('empty').firstElementChild.textContent=records.length?'目前沒有符合篩選條件的紀錄':'還沒有資料';
+  $('empty').lastElementChild.textContent=records.length?'可切換顯示範圍或查詢日期。':'可先載入虛構示範，查看欄位對應及日期核對流程。';
+  $('displayCount').textContent=shown.length+' 筆';$('resultSummary').textContent=records.length?'顯示 '+Math.min(shown.length,500)+'／'+shown.length+' 筆'+(shown.length>500?'，下載可取得完整顯示範圍':'')+'，共匯入 '+records.length+' 筆':'尚無匯入紀錄';
+  $('download').disabled=!shown.length;
+}
+for(const i of ['asOf','cutoff','exact','filter','search'])$(i).addEventListener('input',render);
+$('download').onclick=()=>{if(shown.length&&confirm('下載的核對清單可能包含來源識別資料。確認只儲存在授權位置？'))download('review-queue.csv',C.exportQueue(shown),'text/csv;charset=utf-8');};
+$('clear').onclick=()=>{if(confirm('清除本次全部匯入資料及欄位設定？原始檔不會變更。')){datasets=[];records=[];shown=[];$('search').value='';refreshDatasets();setStatus('已清除本次資料。');render();}};
+render();
+})();
+</script>
+</body>
+</html>

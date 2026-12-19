@@ -1,0 +1,24 @@
+# Protect user records and local exports.
+*.docx
+*.doc
+*.docm
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.pdf
+*.zip
+*.json
+*.db
+*.sqlite*
+*.log
+~$*
+.env*
+private/
+data/
+exports/
+backups/
+node_modules/
+# Only independently generated synthetic fixtures are permitted in the repo.
+!examples/synthetic-review.csv
+!examples/synthetic-review.docx
